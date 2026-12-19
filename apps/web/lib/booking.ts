@@ -160,7 +160,10 @@ export const handleSeatsEventTypeOnBooking = async (
   seatReferenceUid?: string,
   isHost?: boolean
 ) => {
-  bookingInfo.responses = {};
+  const hasSeatedAttendees = (bookingInfo.seatsReferences?.length ?? 0) > 0;
+  if (seatReferenceUid || hasSeatedAttendees) {
+    bookingInfo.responses = {};
+  }
   type seatAttendee = {
     attendee: {
       email: string;
